@@ -4,12 +4,7 @@
 CI, so the repository root is put on sys.path explicitly.
 """
 
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from grammar import (  # noqa: E402
+from grammar import (
     InstructionNode,
     LabelNode,
     Lexer,
