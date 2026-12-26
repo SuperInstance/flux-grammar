@@ -189,7 +189,10 @@ class Parser:
             
             if t.type == TokenType.LABEL_DEF:
                 name = t.value[:-1]
-                program.labels[name] = len(program.instructions)
+                # The label resolves to the instruction that follows it.  The
+                # label marker node is appended right after this index is
+                # taken, so the following instruction sits one slot further on.
+                program.labels[name] = len(program.instructions) + 1
                 program.instructions.append(LabelNode(type="label", line=t.line, name=name))
                 self.advance()
                 continue
