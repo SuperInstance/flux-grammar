@@ -2,7 +2,8 @@ name: Clean Code Check
 
 on: [push, pull_request]
 
-1  clean-code-check:
+jobs:
+  clean-code-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
